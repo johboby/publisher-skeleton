@@ -1,0 +1,68 @@
+# 全局非敏感配置。凭据一律不写在这里。
+data_dir: .data
+log_level: INFO
+
+gateway:
+  tick_seconds: 2
+  max_parallel_accounts: 2
+  # 租约须覆盖一次上传的 P95；检查点会续租。过期后由 reaper 接管。
+  lease_seconds: 1800
+  # 后台心跳每 lease/3 续租，覆盖长上传过程；进程死则心跳随之消失
+  heartbeat_enabled: true
+  running_timeout_seconds: 600
+  max_attempts: 3
+  screenshot_retention_days: 7
+
+limits:
+  min_interval_seconds: 1800
+  jitter_ratio: 0.3
+  daily_quota: 3
+  quiet_hours: ["02:00", "07:00"]
+  rate_limit_backoff: ["30m", "2h", "24h"]
+
+publish:
+  # draft = 只填表并点「存草稿」，绝不对外发布；live = 点「发布」。默认 draft。
+  mode: draft
+
+approval:
+  token_ttl_seconds: 600
+
+verify:
+  # 真实平台提交前必须有有效的本机核对记录（publisher verify-check --confirm 签发）；
+  # 配置/环境变化或超过 TTL 自动失效。仅本机 mock 后端豁免。
+  require_local_check: true
+  record_ttl_days: 30
+
+precheck:
+  # 入队前只读预检（账号/内容/媒体/平台规则/风控）。失败时拒绝入队且不消费令牌。
+  # 规则来自各平台 selectors YAML 的 content_rules，不与适配器复制两套。
+  enabled: true
+  risk_window_seconds: 3600
+  risk_max_failures: 5
+
+# B站投稿后端的全局覆盖（优先级高于 selectors/bilibili.video.yaml）。
+# 不填则用 YAML 默认值；type=mock 用于无环境 CI。
+bilibili:
+  # type: biliup            # biliup | mock
+  # binary: biliup
+  # cookie_dir: .data/biliup
+  # tid: 171
+  # copyright: 1            # 1 原创 / 2 转载
+  # is_only_self: true      # 默认仅自己可见，人工复核后再公开
+  # line: kodo
+  # limit: 3
+  enabled: true
+
+health:
+  idle_check_seconds: 7200
+  login_session_ttl_seconds: 600
+  # 账号级指数冷却（风控/登录失效），不扩散到全局；上限 24h
+  cooldown_base_seconds: 600
+  login_cooldown_seconds: 300
+
+notify:
+  enabled: true
+  channel: local            # local | webhook（webhook 仅投递 WARN/CRITICAL，须配 webhook_url）
+  # webhook_url: https://...   # 企业微信/飞书机器人；不填则只落本地 notifications.jsonl
+  dedupe_seconds: 300       # 同类告警 5 分钟内只推一次
+  timeout_seconds: 3

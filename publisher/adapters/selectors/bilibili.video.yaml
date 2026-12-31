@@ -1,0 +1,73 @@
+# B站「视频投稿」配置。参数依据 biliup-rs `biliup upload` 与开放平台规范的公开资料推断，
+# 尚未在真实 biliup 二进制上核对（本环境未安装 biliup）。
+# 首次上线前必须跑 publisher bili-doctor 与 probe_capabilities，人工核对后填写日期并置 verified: true。
+# 平台/客户端改版时优先改本文件，不动 Python 代码。
+schema_version: 1
+last_verified: null
+verified: false
+selector_policy: css_only
+platform: bilibili
+form: video
+
+# 适配器不启动 Playwright 浏览器：由投稿后端自己管理登录态
+needs_browser: false
+
+backend:
+  # biliup = 调本机 biliup CLI（默认）；mock = 契约测试/无环境 CI
+  type: biliup
+  binary: biliup
+  # 每账号独占的登录信息文件（biliup `-u/--user-cookie`）
+  cookie_dir: .data/biliup
+  # biliup login / renew 的可选额外参数
+  login_args: []
+  renew_args: []
+
+# biliup upload 命令模板（依据公开 Usage/Guide 推断；启动时由 probe_capabilities 逐项核对 --help）
+cli:
+  global_options: ["-u", "{cookie_file}"]     # 全局 OPTIONS 在 COMMAND 之前
+  command: upload
+  options:
+    title: "--title"
+    tid: "--tid"
+    tag: "--tag"
+    desc: "--desc"
+    cover: "--cover"
+    copyright: "--copyright"
+    source: "--source"
+    dynamic: "--dynamic"
+    line: "--line"
+    limit: "--limit"
+    dtime: "--dtime"
+  extra_fields_option: "--extra-fields"        # 需 biliup 版本支持；不支持时设为 null
+  # 默认「仅自己可见」：人工复核后再公开，避免机器快速发布
+  default_extra_fields:
+    is_only_self: 1
+
+content_rules:
+  title_max_chars: 80          # 开放平台：稿件标题 < 80
+  title_duplicate_window_hint: "短时间内标题不能相同，force 重发请加 nonce"
+  desc_max_chars: 250
+  tag_max_chars: 200
+  tag_separator: ","
+  tag_max_count: 10
+  copyright_default: 1         # 1 原创 / 2 转载（转载时 source 必填）
+  tid_default: 171             # 分区 id；由 /arcopen/fn/archive/type/list 核对
+  tid_allowed: [171, 21, 124, 122, 129, 160, 138, 174, 188, 217, 36, 201]
+  max_file_bytes: 4294967296   # 4GB
+  min_media: 1
+  video_ext: [".mp4", ".flv"]
+
+verify:
+  # 提交后回查稿件状态；biliup `show` / 开放平台 /archive/view?resource_id=BV...
+  url_template: "https://www.bilibili.com/video/{resource_id}"
+  bv_pattern: "BV[0-9A-Za-z]{10}"
+  success_state: ["PUBLISHED", "OPEN", "ONLY_SELF", "审核中", "已发布"]
+  pending_state: ["PENDING", "审核中", "ONLY_SELF"]
+
+# B站公共错误码 → 本网关错误分类（见 errors.classify_api_code）
+api_codes:
+  rate_limit: [-352, -412, -799, -509]
+  auth_expired: [-101, -111, -658, -2, -403]
+  media_failed: [-616, -617]
+  content_rejected: [-400, -401, -632, -650, -689, -404]
+  server_error: [-500, -503, -504, -8888]

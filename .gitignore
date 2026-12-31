@@ -1,0 +1,11 @@
+.data/
+.env
+*.enc
+*.key
+*.jsonl
+*.log
+screenshots/
+__pycache__/
+.pytest_cache/
+.venv/
+*.egg-info/

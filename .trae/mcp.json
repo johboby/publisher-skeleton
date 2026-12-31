@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "local-publisher": {
+      "command": "uv",
+      "args": ["--directory", "/abs/path/to/publisher-skeleton", "run", "python", "mcp_server.py"],
+      "env": {
+        "PUBLISHER_HOME": "/abs/path/to/publisher-skeleton/.data",
+        "PUBLISHER_ROOT": "/abs/path/to/publisher-skeleton"
+      }
+    }
+  }
+}

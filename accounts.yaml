@@ -1,0 +1,36 @@
+# 账号注册表（版本化，不含任何凭据）。
+# id 为不可变 ID，同时用作 profile 目录名；不要用昵称/角色名命名目录。
+# 新增账号后执行：publisher account sync && publisher login --account <id>
+accounts:
+  - id: acct_zhihu_001
+    platform: zhihu
+    display_name: "我的知乎主号"
+    profile_dir: .data/profiles/acct_zhihu_001
+    timezone: Asia/Shanghai
+    locale: zh-CN
+    enabled: true
+    daily_quota: 3
+    min_interval: 1800
+    # proxy 不写在这里：用 publisher credential --account <id> --set-proxy 加密保存
+
+  - id: acct_zhihu_002
+    platform: zhihu
+    display_name: "知乎备用号"
+    profile_dir: .data/profiles/acct_zhihu_002
+    # 账号级发布策略：只允许存草稿，即使拿到 live 令牌也被服务端拒绝
+    policy:
+      max_visibility: draft
+      note: "备用号只做草稿演练，不对外发布"
+
+  - id: acct_bili_001
+    platform: bilibili
+    display_name: "B站主号"
+    profile_dir: .data/profiles/acct_bili_001
+
+  - id: acct_bili_002
+    platform: bilibili
+    display_name: "B站备用号"
+    profile_dir: .data/profiles/acct_bili_002
+    policy:
+      max_visibility: only_self
+      note: "仅自己可见，人工复核后再考虑公开"

@@ -1,0 +1,40 @@
+# 知乎「文章」创作页选择器。平台改版时只改本文件，不动 Python 代码。
+# strategy: playwright_selector（Playwright 内部基于 MutationObserver 等待元素出现，禁止 sleep 硬等）
+schema_version: 1
+# 本文件未在真实知乎创作页核对过（本环境无 chromium/网络）。
+# 首次上线前必须跑 publisher adapter-test --account <id>，人工核对后填写实际日期并置 verified: true。
+last_verified: null
+verified: false
+selector_policy: css_only       # 仅允许 CSS 选择器；禁止任意 JS / XPath
+platform: zhihu
+form: article
+entry_url: "https://zhuanlan.zhihu.com/write"
+
+ready:
+  wait_for: css
+  selector: "[contenteditable='true']"
+  timeout_ms: 10000
+  strategy: playwright_selector
+
+fields:
+  title: "[placeholder*='标题'], .WriteIndex-titleInput input, textarea[placeholder*='标题']"
+  body: "[contenteditable='true']"
+  topic: ".TopicSuggest-input, input[placeholder*='话题']"
+  draft_btn: "button:has-text('存草稿'), button:has-text('保存草稿')"
+  publish_btn: "button:has-text('发布'), button:has-text('发布文章')"
+  image_input: "input[type='file'][accept*='image']"
+
+verify:
+  success_url_pattern: "zhuanlan.zhihu.com/p/"
+  success_text: ["发布成功", "已发布", "文章已发布"]
+
+errors:
+  login_redirect: ["www.zhihu.com/signin", "account.zhihu.com", "/signin", "passport"]
+  rate_limit_text: ["操作过于频繁", "请稍后再试", "请求过于频繁"]
+  content_reject_text: ["违规", "敏感", "审核未通过", "内容不符合", "标题过长", "不能为空"]
+
+content_rules:
+  title_max_chars: 100
+  body_min_chars: 1
+  topic_max: 5
+  cover_required: false
