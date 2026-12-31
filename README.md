@@ -1,5 +1,9 @@
 # local-publisher · v1.6.0（预检与告警版：发布前只读预检、分级告警 + 完整上线闭环）
 
+**在线阅读**：[GitHub](https://github.com/johboby/publisher-skeleton) ｜ [Gitee](https://gitee.com/deepcy/publisher-skeleton) ｜ [GitCode](https://gitcode.com/a313136031/publisher-skeleton)
+**详细文档**：[docs/index.md](docs/index.md) ｜ [Wiki](https://github.com/johboby/publisher-skeleton/wiki)
+
+
 对应《多平台自动发布工具开发方案》M0–M5 主链路，并按《发布网关可靠性改进研究》完成 P0/P1 加固。
 
 **定位**：本地、有审批、可恢复的**半自动发布工作台**，不是无人值守矩阵发布器。
@@ -542,3 +546,17 @@ tests/test_reliability.py           # 22 个可靠性回归
 - 文件锁用 `fcntl`，面向 macOS / Linux；Windows 换 `msvcrt.locking`。
 - SQLite 在不支持 WAL 的文件系统自动降级（DELETE → MEMORY），`doctor` 会提示。
 - `fastmcp>=2,<3` 包用 `@mcp.tool`；切到 `mcp.server.fastmcp`（`mcp<2`）需改 `@mcp.tool()`。
+
+## 相关项目
+
+- [code2video](https://github.com/johboby/code2video) — 写清楚想要什么视频，自动安排镜头旁白字幕配乐并出片
+- [llm-unit-economics-mvp](https://github.com/johboby/llm-unit-economics-mvp) — 把 token 单价、缓存与边际成本拆开算清楚
+- [handoff-mvp](https://github.com/johboby/handoff-mvp) — 异常时刻的无损转人工编排层
+
+## 联系与交流
+
+- **公众号**：揽月界（企业介绍与产品动态）
+- **邮箱**：samhoclub@163.com
+- **微信**：cy321one
+- **博客**：https://johboby.github.io/lanyuejie-blog/
+- **问题反馈**：提交 [Issues](https://github.com/johboby/publisher-skeleton/issues)，或通过邮箱/微信联系
