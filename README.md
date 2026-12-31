@@ -1,7 +1,7 @@
 # local-publisher · v1.6.0（预检与告警版：发布前只读预检、分级告警 + 完整上线闭环）
 
 **在线阅读**：[GitHub](https://github.com/johboby/publisher-skeleton) ｜ [Gitee](https://gitee.com/deepcy/publisher-skeleton) ｜ [GitCode](https://gitcode.com/a313136031/publisher-skeleton)
-**详细文档**：[docs/index.md](docs/index.md) ｜ [Wiki](https://github.com/johboby/publisher-skeleton/wiki)
+**详细文档**：[docs/index.md](docs/index.md)
 
 
 对应《多平台自动发布工具开发方案》M0–M5 主链路，并按《发布网关可靠性改进研究》完成 P0/P1 加固。
