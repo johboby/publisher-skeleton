@@ -3,6 +3,8 @@
 **在线阅读**：[GitHub](https://github.com/johboby/publisher-skeleton) ｜ [Gitee](https://gitee.com/deepcy/publisher-skeleton) ｜ [GitCode](https://gitcode.com/a313136031/publisher-skeleton)
 **详细文档**：[docs/index.md](docs/index.md)
 
+![GitHub](https://img.shields.io/badge/GitHub-johboby-181717?logo=github) ![Gitee](https://img.shields.io/badge/Gitee-deepcy-C71D23?logo=gitee) ![GitCode](https://img.shields.io/badge/GitCode-a313136031-0096FF) ![License](https://img.shields.io/badge/License-MIT-green)
+
 
 对应《多平台自动发布工具开发方案》M0–M5 主链路，并按《发布网关可靠性改进研究》完成 P0/P1 加固。
 
